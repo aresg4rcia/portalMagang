@@ -1,0 +1,174 @@
+// Gaya halaman autentikasi (Login & Register) bertema Dark Glassmorphism
+
+.auth-page {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    color: #ffffff;
+    background: linear-gradient(135deg, #050816 0%, #0b1d3a 55%, #0a2a4a 100%);
+    position: relative;
+    overflow-x: hidden;
+
+    // Efek cahaya cyan dan biru di latar belakang
+    &::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background:
+            radial-gradient(circle at 75% 45%, rgba(45, 226, 255, 0.2) 0%, transparent 42%),
+            radial-gradient(circle at 18% 20%, rgba(28, 100, 242, 0.22) 0%, transparent 38%),
+            radial-gradient(circle at 85% 85%, rgba(45, 226, 255, 0.12) 0%, transparent 35%);
+        z-index: 0;
+    }
+
+    // Dekorasi titik-titik kecil bercahaya menggunakan CSS murni
+    &::after {
+        content: '';
+        position: fixed;
+        width: 4px;
+        height: 4px;
+        top: 12%;
+        left: 62%;
+        border-radius: 50%;
+        pointer-events: none;
+        background: rgba(45, 226, 255, 0.85);
+        box-shadow:
+            120px 60px 6px rgba(45, 226, 255, 0.65),
+            210px 180px 4px rgba(255, 255, 255, 0.55),
+            -80px 260px 8px rgba(45, 226, 255, 0.5),
+            90px 360px 5px rgba(45, 226, 255, 0.7),
+            260px 310px 7px rgba(125, 243, 255, 0.6),
+            -180px 140px 4px rgba(255, 255, 255, 0.4),
+            40px 480px 6px rgba(45, 226, 255, 0.55),
+            310px 90px 5px rgba(255, 255, 255, 0.45),
+            -280px 420px 6px rgba(45, 226, 255, 0.35);
+        z-index: 0;
+    }
+}
+
+.auth-container {
+    position: relative;
+    z-index: 1;
+}
+
+// Kartu form dengan efek kaca buram (glassmorphism)
+.auth-card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 24px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    padding: 2.25rem;
+
+    .invalid-feedback {
+        color: #ff9eb5;
+        font-size: 0.82rem;
+        font-weight: 500;
+    }
+
+    .form-control.is-invalid,
+    .form-select.is-invalid {
+        border-color: #ff7a98;
+    }
+}
+
+.auth-brand {
+    color: #2de2ff;
+    font-weight: 600;
+}
+
+.auth-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.auth-link {
+    color: #2de2ff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+
+    &:hover {
+        color: #7ef0ff;
+        text-decoration: underline;
+    }
+}
+
+.auth-label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 0.4rem;
+}
+
+// Input terang dengan sudut membulat dan fokus cyan
+.auth-input {
+    background-color: #ffffff;
+    color: #0b1d3a;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    padding: 0.65rem 0.95rem;
+    font-size: 0.95rem;
+
+    &:focus {
+        background-color: #ffffff;
+        color: #0b1d3a;
+        border-color: #2de2ff;
+        box-shadow: 0 0 0 0.25rem rgba(45, 226, 255, 0.3);
+    }
+}
+
+.auth-check-input {
+    border-color: rgba(255, 255, 255, 0.4);
+    background-color: rgba(255, 255, 255, 0.12);
+
+    &:checked {
+        background-color: #2de2ff;
+        border-color: #2de2ff;
+    }
+}
+
+// Tombol utama cyan solid dengan efek hover naik dan glow
+.auth-btn {
+    background-color: #2de2ff;
+    color: #050816;
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    padding: 0.75rem 1.5rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+
+    &:hover,
+    &:focus {
+        background-color: #4ce7ff;
+        color: #050816;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(45, 226, 255, 0.45);
+    }
+}
+
+// Sisi visual kanan (desktop) dengan lingkaran glow di belakang ikon SVG
+.auth-visual-orb {
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(45, 226, 255, 0.28) 0%, rgba(45, 226, 255, 0.08) 55%, transparent 72%);
+    border: 1px solid rgba(45, 226, 255, 0.25);
+    box-shadow: 0 0 60px rgba(45, 226, 255, 0.28);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.auth-tagline {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.auth-subtagline {
+    color: rgba(255, 255, 255, 0.72);
+    max-width: 340px;
+}
