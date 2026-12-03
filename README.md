@@ -117,6 +117,4 @@ Data akun berikut otomatis tersedia setelah menjalankan `php artisan migrate --s
 
 ## Anggota Kelompok
 
-- Nama Lengkap - NIM
-- Nama Lengkap - NIM
-- Nama Lengkap - NIM
+- Farhan Naufal A - 10124198
