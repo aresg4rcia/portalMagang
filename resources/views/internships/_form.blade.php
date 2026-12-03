@@ -28,6 +28,7 @@
            class="form-control @error('title') is-invalid @enderror"
            value="{{ old('title', $internship->title ?? '') }}"
            maxlength="150"
+           placeholder="Contoh: Backend Developer Intern (Laravel)"
            required>
     @error('title')
         <div class="invalid-feedback">{{ $message }}</div>
@@ -116,7 +117,7 @@
     </div>
 </div>
 
-<div class="mb-3">
+<div class="mb-4">
     <label for="description" class="form-label">Deskripsi Lowongan <span class="text-danger">*</span></label>
     <textarea id="description"
               name="description"

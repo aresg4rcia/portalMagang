@@ -686,3 +686,29 @@
 .app-empty {
     color: var(--muted) !important;
 }
+
+// Pembungkus form create/edit agar terpusat dengan lebar maksimal 720px
+.form-glass-wrap {
+    max-width: 720px;
+    margin-inline: auto;
+}
+
+// Pil metadata pada halaman detail lowongan dan perusahaan
+.meta-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--glass-border);
+    color: var(--text);
+    font-size: 0.85rem;
+}
+
+// Tombol aksi kecil ber-ikon pada tabel
+.btn-icon {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}

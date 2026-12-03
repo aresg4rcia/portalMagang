@@ -27,6 +27,7 @@
            class="form-control @error('name') is-invalid @enderror"
            value="{{ old('name', $company->name ?? '') }}"
            maxlength="150"
+           placeholder="Contoh: PT Nusantara Teknologi Digital"
            required>
     @error('name')
         <div class="invalid-feedback">{{ $message }}</div>
@@ -40,6 +41,7 @@
            name="address"
            class="form-control @error('address') is-invalid @enderror"
            value="{{ old('address', $company->address ?? '') }}"
+           placeholder="Jl. Sudirman No. 45, Jakarta Selatan"
            required>
     @error('address')
         <div class="invalid-feedback">{{ $message }}</div>
@@ -76,7 +78,7 @@
     </div>
 </div>
 
-<div class="mb-3">
+<div class="mb-4">
     <label for="description" class="form-label">Deskripsi Perusahaan <span class="text-danger">*</span></label>
     <textarea id="description"
               name="description"
