@@ -38,7 +38,7 @@
             </div>
 
             <div class="col-md-3 d-flex gap-2">
-                <button type="submit" class="btn btn-primary flex-grow-1">Cari</button>
+                <button type="submit" class="btn btn-primary w-100">Cari</button>
                 <a href="{{ route('internships.index') }}" class="btn btn-outline-secondary">Reset</a>
             </div>
         </div>
