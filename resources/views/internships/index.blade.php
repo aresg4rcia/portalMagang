@@ -89,7 +89,7 @@
                                         <form action="{{ route('internships.destroy', $internship) }}"
                                               method="POST"
                                               class="d-inline"
-                                              onsubmit="return confirm('Yakin ingin menghapus lowongan {{ $internship->title }}?')">
+                                              onsubmit="return confirm('Yakin ingin menghapus data ini?')">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="btn btn-danger btn-sm">

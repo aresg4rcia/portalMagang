@@ -60,7 +60,7 @@
                                     <form action="{{ route('companies.destroy', $company) }}"
                                           method="POST"
                                           class="d-inline"
-                                          onsubmit="return confirm('Yakin ingin menghapus perusahaan {{ $company->name }}?')">
+                                          onsubmit="return confirm('Yakin ingin menghapus data ini?')">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="btn btn-danger btn-sm">

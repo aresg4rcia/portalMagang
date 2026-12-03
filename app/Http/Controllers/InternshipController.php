@@ -152,7 +152,8 @@ class InternshipController extends Controller
         $this->authorize('update', $internship);
 
         $user = Auth::user();
-        $rules = $this->validationRules();
+        // Saat update, deadline tidak wajib after:today agar lowongan lama tetap bisa diedit/ditutup
+        $rules = $this->validationRules(false);
 
         if ($user->role === 'admin') {
             $rules['company_id'] = ['required', 'exists:companies,id'];
@@ -188,18 +189,25 @@ class InternshipController extends Controller
 
     /**
      * Aturan validasi bersama untuk store dan update lowongan.
+     * Parameter $requireFutureDeadline bernilai true saat membuat lowongan baru (store),
+     * dan false saat memperbarui lowongan (update).
      *
      * @return array<string, mixed>
      */
-    private function validationRules(): array
+    private function validationRules(bool $requireFutureDeadline = true): array
     {
+        $deadlineRules = ['required', 'date'];
+        if ($requireFutureDeadline) {
+            $deadlineRules[] = 'after:today';
+        }
+
         return [
             'title' => ['required', 'string', 'max:150'],
             'category_id' => ['required', 'exists:categories,id'],
             'description' => ['required', 'string', 'min:20'],
             'location' => ['required', 'string', 'max:255'],
             'quota' => ['required', 'integer', 'min:1'],
-            'deadline' => ['required', 'date', 'after:today'],
+            'deadline' => $deadlineRules,
             'status' => ['required', 'in:open,closed'],
         ];
     }
