@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ApplicationController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\HomeController;
@@ -19,6 +20,13 @@ Route::middleware('auth')->group(function () {
 
     // Resource lowongan untuk semua role (otorisasi diatur oleh InternshipPolicy)
     Route::resource('internships', InternshipController::class);
+
+    // Lamaran: simpan lewat route nested di lowongan, route lainnya shallow resource
+    Route::post('internships/{internship}/applications', [ApplicationController::class, 'store'])
+        ->name('internships.applications.store');
+    Route::resource('applications', ApplicationController::class)->except(['create', 'store']);
+    Route::get('applications/{application}/cv', [ApplicationController::class, 'downloadCv'])
+        ->name('applications.cv');
 
     // CRUD Kategori khusus role admin
     Route::middleware('role:admin')->group(function () {

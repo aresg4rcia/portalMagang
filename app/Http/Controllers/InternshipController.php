@@ -121,7 +121,12 @@ class InternshipController extends Controller
 
         $internship->load(['company', 'category']);
 
-        return view('internships.show', compact('internship'));
+        // Cek apakah mahasiswa yang sedang login sudah pernah melamar lowongan ini
+        $existingApplication = Auth::user()->role === 'mahasiswa'
+            ? $internship->applications()->where('user_id', Auth::id())->first()
+            : null;
+
+        return view('internships.show', compact('internship', 'existingApplication'));
     }
 
     /**

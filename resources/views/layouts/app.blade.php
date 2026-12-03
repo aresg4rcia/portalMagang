@@ -43,6 +43,12 @@
                                 </a>
                             </li>
 
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('applications.*') ? 'active fw-semibold' : '' }}" href="{{ route('applications.index') }}">
+                                    {{ Auth::user()->role === 'mahasiswa' ? 'Lamaran Saya' : 'Lamaran Masuk' }}
+                                </a>
+                            </li>
+
                             @if (Auth::user()->role === 'admin')
                                 <li class="nav-item">
                                     <a class="nav-link {{ request()->routeIs('categories.*') ? 'active fw-semibold' : '' }}" href="{{ route('categories.index') }}">

@@ -93,9 +93,12 @@
                     <a href="{{ route('companies.index') }}" class="btn btn-primary">
                         Kelola Profil Perusahaan
                     </a>
-                    <span class="btn btn-outline-secondary disabled">
-                        Lowongan Magang (Segera Hadir)
-                    </span>
+                    <a href="{{ route('internships.index') }}" class="btn btn-outline-primary">
+                        Lowongan Magang
+                    </a>
+                    <a href="{{ route('applications.index') }}" class="btn btn-outline-secondary">
+                        Lamaran Masuk
+                    </a>
                 </div>
             </div>
         </div>
@@ -108,12 +111,12 @@
                     Anda login sebagai <strong>Mahasiswa</strong> di portal magang kampus InternHub.
                 </p>
                 <div class="d-flex flex-wrap gap-2">
-                    <span class="btn btn-outline-secondary disabled">
-                        Cari Lowongan Magang (Segera Hadir)
-                    </span>
-                    <span class="btn btn-outline-secondary disabled">
-                        Lamaran Saya (Segera Hadir)
-                    </span>
+                    <a href="{{ route('internships.index') }}" class="btn btn-primary">
+                        Cari Lowongan Magang
+                    </a>
+                    <a href="{{ route('applications.index') }}" class="btn btn-outline-secondary">
+                        Lamaran Saya
+                    </a>
                 </div>
             </div>
         </div>
