@@ -1,0 +1,82 @@
+// Token desain global bertema Dark Glassmorphism.
+// Variabel di bawah ini menyamakan warna layout utama dengan halaman autentikasi.
+:root {
+    --bg-1: #050816;
+    --bg-2: #0b1d3a;
+    --bg-3: #0a2a4a;
+    --accent: #2de2ff;
+    --glass: rgba(255, 255, 255, 0.08);
+    --glass-border: rgba(255, 255, 255, 0.15);
+    --text: #ffffff;
+    --muted: rgba(255, 255, 255, 0.65);
+    --radius: 20px;
+
+    // Turunan warna untuk bayangan, glow, dan status
+    --accent-soft: rgba(45, 226, 255, 0.14);
+    --glass-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    --line: rgba(255, 255, 255, 0.1);
+}
+
+// Font utama seluruh aplikasi
+body {
+    font-family: 'Poppins', sans-serif;
+}
+
+// Latar halaman aplikasi: gradien gelap dengan glow radial dekoratif.
+.app-page {
+    min-height: 100vh;
+    color: var(--text);
+    background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 55%, var(--bg-3) 100%);
+    background-attachment: fixed;
+    position: relative;
+    overflow-x: clip;
+
+    // Lapisan glow cyan/biru, tetap di belakang konten saat halaman digulir.
+    &::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        background:
+            radial-gradient(circle at 78% 32%, rgba(45, 226, 255, 0.18) 0%, transparent 40%),
+            radial-gradient(circle at 15% 18%, rgba(28, 100, 242, 0.22) 0%, transparent 38%),
+            radial-gradient(circle at 82% 88%, rgba(45, 226, 255, 0.12) 0%, transparent 36%);
+    }
+
+    // Dekorasi titik cahaya kecil agar terasa konsisten dengan halaman login.
+    &::after {
+        content: '';
+        position: fixed;
+        width: 4px;
+        height: 4px;
+        top: 14%;
+        left: 68%;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 0;
+        background: rgba(45, 226, 255, 0.8);
+        box-shadow:
+            140px 80px 6px rgba(45, 226, 255, 0.55),
+            -90px 240px 8px rgba(45, 226, 255, 0.45),
+            220px 280px 5px rgba(255, 255, 255, 0.45),
+            -260px 420px 6px rgba(45, 226, 255, 0.35),
+            80px 520px 6px rgba(45, 226, 255, 0.45);
+    }
+
+    // Konten aplikasi berada di atas lapisan dekorasi.
+    #app {
+        position: relative;
+        z-index: 1;
+    }
+}
+
+// Teks sekunder yang tetap terbaca di atas latar gelap.
+.text-muted {
+    color: var(--muted) !important;
+}
+
+// Tautan umum di dalam layout aplikasi.
+.app-page a {
+    text-decoration: none;
+}

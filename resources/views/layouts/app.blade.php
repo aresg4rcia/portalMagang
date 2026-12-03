@@ -7,21 +7,22 @@
     <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ config('app.name', 'InternHub') }}</title>
+    <title>InternHub</title>
 
-    <!-- Fonts -->
+    <!-- Fonts: Poppins -->
     <link rel="dns-prefetch" href="//fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=Nunito" rel="stylesheet">
+    <link href="https://fonts.bunny.net/css?family=poppins:400,500,600,700" rel="stylesheet">
 
     <!-- Scripts -->
     @vite(['resources/sass/app.scss', 'resources/js/app.js'])
 </head>
-<body>
+<body class="app-page">
     <div id="app">
-        <nav class="navbar navbar-expand-md navbar-light bg-white shadow-sm">
+        {{-- Navbar kaca dengan efek blur di atas latar gelap --}}
+        <nav class="navbar navbar-expand-md navbar-dark app-navbar">
             <div class="container">
-                <a class="navbar-brand fw-semibold" href="{{ Auth::check() ? route('home') : url('/') }}">
-                    {{ config('app.name', 'InternHub') }}
+                <a class="navbar-brand" href="{{ Auth::check() ? route('home') : url('/') }}">
+                    Intern<span class="brand-accent">Hub</span>
                 </a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="{{ __('Toggle navigation') }}">
                     <span class="navbar-toggler-icon"></span>
@@ -71,7 +72,7 @@
                     </ul>
 
                     <!-- Menu Kanan Navbar (Auth) -->
-                    <ul class="navbar-nav ms-auto">
+                    <ul class="navbar-nav ms-auto align-items-md-center">
                         @guest
                             @if (Route::has('login'))
                                 <li class="nav-item">
@@ -85,21 +86,20 @@
                                 </li>
                             @endif
                         @else
-                            <li class="nav-item dropdown">
-                                <a id="navbarDropdown" class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
-                                    {{ Auth::user()->name }}
-                                    <span class="badge bg-secondary ms-1 text-capitalize">{{ Auth::user()->role }}</span>
-                                </a>
+                            {{-- Nama pengguna, badge role, dan tombol keluar --}}
+                            <li class="nav-item d-flex align-items-center gap-2">
+                                <span class="app-user">
+                                    <span class="app-user-name">{{ Auth::user()->name }}</span>
+                                    <span class="badge app-role-badge text-capitalize">{{ Auth::user()->role }}</span>
+                                </span>
 
-                                <div class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
-                                    {{-- Tombol logout menggunakan form POST dengan token CSRF --}}
-                                    <form id="logout-form" action="{{ route('logout') }}" method="POST">
-                                        @csrf
-                                        <button type="submit" class="dropdown-item">
-                                            {{ __('Logout') }}
-                                        </button>
-                                    </form>
-                                </div>
+                                {{-- Tombol logout menggunakan form POST dengan token CSRF --}}
+                                <form action="{{ route('logout') }}" method="POST" class="d-inline">
+                                    @csrf
+                                    <button type="submit" class="btn btn-outline-light btn-sm app-logout-btn">
+                                        Keluar
+                                    </button>
+                                </form>
                             </li>
                         @endguest
                     </ul>

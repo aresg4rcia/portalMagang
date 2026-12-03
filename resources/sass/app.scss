@@ -1,5 +1,6 @@
 // Fonts
-@import url('https://fonts.bunny.net/css?family=Nunito');
+@import url('https://fonts.bunny.net/css?family=nunito');
+@import url('https://fonts.bunny.net/css?family=poppins:400,500,600,700');
 
 // Variables
 @import 'variables';
@@ -7,5 +8,11 @@
 // Bootstrap
 @import 'bootstrap/scss/bootstrap';
 
-// Gaya halaman autentikasi dark glassmorphism
+// Token desain global (dark glassmorphism)
+@import 'theme';
+
+// Komponen global: kartu, tombol, form, tabel, badge, pagination, dll.
+@import 'components';
+
+// Gaya halaman autentikasi dark glassmorphism (diimpor terakhir agar tidak tertimpa)
 @import 'auth';

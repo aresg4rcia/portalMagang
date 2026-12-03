@@ -1,0 +1,688 @@
+// Komponen global bertema Dark Glassmorphism.
+// Dipakai oleh layout utama maupun halaman CRUD di dalamnya.
+
+// ---------------------------------------------------------------------------
+// Kartu kaca
+// ---------------------------------------------------------------------------
+.card,
+.glass-card {
+    background: var(--glass);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius);
+    box-shadow: var(--glass-shadow);
+    color: var(--text);
+}
+
+.card-header {
+    background: transparent;
+    border-bottom: 1px solid var(--line);
+    color: var(--text);
+    font-weight: 600;
+    padding: 1rem 1.25rem;
+}
+
+.card-footer {
+    background: transparent;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+}
+
+.card-title {
+    color: var(--text);
+}
+
+// ---------------------------------------------------------------------------
+// Tombol
+// ---------------------------------------------------------------------------
+.btn {
+    border-radius: 12px;
+    font-weight: 600;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn:focus-visible {
+    box-shadow: 0 0 0 0.25rem rgba(45, 226, 255, 0.3);
+}
+
+// Tombol utama: cyan solid dengan teks gelap.
+.btn-primary {
+    --bs-btn-color: #050816;
+    --bs-btn-bg: var(--accent);
+    --bs-btn-border-color: var(--accent);
+    --bs-btn-hover-color: #050816;
+    --bs-btn-hover-bg: #4ce7ff;
+    --bs-btn-hover-border-color: #4ce7ff;
+    --bs-btn-active-color: #050816;
+    --bs-btn-active-bg: #4ce7ff;
+    --bs-btn-active-border-color: #4ce7ff;
+    --bs-btn-disabled-color: #050816;
+    --bs-btn-disabled-bg: rgba(45, 226, 255, 0.45);
+    --bs-btn-disabled-border-color: transparent;
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(45, 226, 255, 0.45);
+    }
+}
+
+// Varian outline dan secondary memakai kaca transparan.
+.btn-outline-primary,
+.btn-outline-secondary,
+.btn-outline-light,
+.btn-outline-info,
+.btn-outline-warning,
+.btn-outline-danger,
+.btn-secondary {
+    --bs-btn-color: var(--text);
+    --bs-btn-bg: var(--glass);
+    --bs-btn-border-color: var(--glass-border);
+    --bs-btn-hover-color: var(--text);
+    --bs-btn-hover-bg: var(--accent-soft);
+    --bs-btn-hover-border-color: var(--accent);
+    --bs-btn-active-color: var(--text);
+    --bs-btn-active-bg: var(--accent-soft);
+    --bs-btn-active-border-color: var(--accent);
+    --bs-btn-disabled-color: var(--muted);
+    --bs-btn-disabled-bg: rgba(255, 255, 255, 0.04);
+    --bs-btn-disabled-border-color: var(--line);
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.btn-outline-primary:hover,
+.btn-outline-secondary:hover,
+.btn-outline-light:hover,
+.btn-outline-info:hover,
+.btn-outline-warning:hover,
+.btn-outline-danger:hover,
+.btn-secondary:hover {
+    transform: translateY(-2px);
+    color: var(--text);
+}
+
+// Tombol bahaya: merah lembut agar tetap terbaca di latar gelap.
+.btn-danger {
+    --bs-btn-color: #ffc2d0;
+    --bs-btn-bg: rgba(255, 86, 120, 0.18);
+    --bs-btn-border-color: rgba(255, 86, 120, 0.4);
+    --bs-btn-hover-color: #ffffff;
+    --bs-btn-hover-bg: rgba(255, 86, 120, 0.32);
+    --bs-btn-hover-border-color: rgba(255, 86, 120, 0.65);
+    --bs-btn-active-color: #ffffff;
+    --bs-btn-active-bg: rgba(255, 86, 120, 0.4);
+    --bs-btn-active-border-color: rgba(255, 86, 120, 0.75);
+}
+
+// Tombol info dan warning tetap konsisten dengan tema kaca.
+.btn-info {
+    --bs-btn-color: #8ed6ff;
+    --bs-btn-bg: rgba(45, 140, 255, 0.18);
+    --bs-btn-border-color: rgba(45, 140, 255, 0.4);
+    --bs-btn-hover-color: #ffffff;
+    --bs-btn-hover-bg: rgba(45, 140, 255, 0.32);
+    --bs-btn-hover-border-color: rgba(45, 140, 255, 0.65);
+}
+
+.btn-warning {
+    --bs-btn-color: #ffd166;
+    --bs-btn-bg: rgba(255, 209, 102, 0.16);
+    --bs-btn-border-color: rgba(255, 209, 102, 0.38);
+    --bs-btn-hover-color: #050816;
+    --bs-btn-hover-bg: #ffd166;
+    --bs-btn-hover-border-color: #ffd166;
+}
+
+// ---------------------------------------------------------------------------
+// Form
+// ---------------------------------------------------------------------------
+.form-label {
+    color: var(--text);
+    font-weight: 500;
+}
+
+.form-control,
+.form-select {
+    background-color: #ffffff;
+    color: #0b1d3a;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    padding: 0.65rem 0.95rem;
+
+    &::placeholder {
+        color: #6b7280;
+    }
+
+    &:focus {
+        background-color: #ffffff;
+        color: #0b1d3a;
+        border-color: var(--accent);
+        box-shadow: 0 0 0 0.25rem rgba(45, 226, 255, 0.3);
+    }
+
+    &:disabled,
+    &[readonly] {
+        background-color: rgba(255, 255, 255, 0.85);
+        color: #475569;
+    }
+}
+
+// Opsi select perlu latar terang agar teksnya terbaca.
+.form-select option {
+    background-color: #ffffff;
+    color: #0b1d3a;
+}
+
+.form-check-label {
+    color: var(--text);
+}
+
+.form-check-input {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.4);
+
+    &:checked {
+        background-color: var(--accent);
+        border-color: var(--accent);
+    }
+
+    &:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 0.25rem rgba(45, 226, 255, 0.25);
+    }
+}
+
+.form-text {
+    color: var(--muted);
+}
+
+// Pesan validasi berwarna merah muda terang.
+.invalid-feedback {
+    color: #ff9eb5;
+    font-size: 0.82rem;
+    font-weight: 500;
+}
+
+.form-control.is-invalid,
+.form-select.is-invalid {
+    border-color: #ff7a98;
+
+    &:focus {
+        border-color: #ff7a98;
+        box-shadow: 0 0 0 0.25rem rgba(255, 122, 152, 0.25);
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Tabel
+// ---------------------------------------------------------------------------
+.table {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--text);
+    --bs-table-border-color: var(--line);
+    --bs-table-striped-bg: transparent;
+    --bs-table-striped-color: var(--text);
+    --bs-table-hover-bg: rgba(255, 255, 255, 0.06);
+    --bs-table-hover-color: var(--text);
+
+    margin-bottom: 0;
+    color: var(--text);
+    vertical-align: middle;
+}
+
+// Sel tabel transparan dengan garis pemisah tipis.
+.table > :not(caption) > * > * {
+    background-color: transparent;
+    border-bottom-color: var(--line);
+    box-shadow: none;
+    color: inherit;
+    padding: 0.85rem 1rem;
+}
+
+// Header huruf kecil kapital berwarna muted.
+.table thead th,
+.table .table-light th {
+    background-color: transparent;
+    color: var(--muted) !important;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.table .table-light,
+.table thead.table-light {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--muted);
+}
+
+// Hilangkan garis-garis bawaan agar tampilan tetap bersih.
+.table-striped > tbody > tr:nth-of-type(odd) > * {
+    background-color: transparent;
+    box-shadow: none;
+}
+
+.table-hover > tbody > tr:hover > * {
+    background-color: rgba(255, 255, 255, 0.06);
+    color: var(--text);
+}
+
+.table-responsive {
+    border-radius: var(--radius);
+}
+
+// ---------------------------------------------------------------------------
+// Badge status (pil warna lembut)
+// ---------------------------------------------------------------------------
+.badge {
+    border-radius: 999px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    padding: 0.4em 0.75em;
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border-radius: 999px;
+    padding: 0.35em 0.8em;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.4;
+    border: 1px solid transparent;
+    text-transform: capitalize;
+}
+
+// Status lamaran
+.status-dikirim,
+.badge.bg-primary {
+    background-color: rgba(45, 140, 255, 0.18) !important;
+    border-color: rgba(45, 140, 255, 0.4);
+    color: #8ecbff !important;
+}
+
+.status-diproses,
+.badge.bg-warning {
+    background-color: rgba(255, 209, 102, 0.16) !important;
+    border-color: rgba(255, 209, 102, 0.4);
+    color: #ffd166 !important;
+}
+
+.status-diterima,
+.status-open,
+.badge.bg-success {
+    background-color: rgba(52, 211, 153, 0.16) !important;
+    border-color: rgba(52, 211, 153, 0.4);
+    color: #6ee7b7 !important;
+}
+
+.status-ditolak,
+.badge.bg-danger {
+    background-color: rgba(255, 86, 120, 0.16) !important;
+    border-color: rgba(255, 86, 120, 0.4);
+    color: #ff9eb5 !important;
+}
+
+.status-closed,
+.badge.bg-secondary {
+    background-color: rgba(255, 255, 255, 0.12) !important;
+    border-color: rgba(255, 255, 255, 0.22);
+    color: var(--muted) !important;
+}
+
+.badge.bg-info {
+    background-color: rgba(45, 226, 255, 0.16) !important;
+    border-color: rgba(45, 226, 255, 0.35);
+    color: #9df0ff !important;
+}
+
+// ---------------------------------------------------------------------------
+// Pagination
+// ---------------------------------------------------------------------------
+.pagination {
+    --bs-pagination-bg: var(--glass);
+    --bs-pagination-color: var(--text);
+    --bs-pagination-border-color: var(--glass-border);
+    --bs-pagination-hover-bg: var(--accent-soft);
+    --bs-pagination-hover-color: var(--accent);
+    --bs-pagination-hover-border-color: var(--accent);
+    --bs-pagination-focus-bg: var(--accent-soft);
+    --bs-pagination-focus-color: var(--accent);
+    --bs-pagination-focus-box-shadow: 0 0 0 0.25rem rgba(45, 226, 255, 0.25);
+    --bs-pagination-active-bg: var(--accent);
+    --bs-pagination-active-border-color: var(--accent);
+    --bs-pagination-active-color: #050816;
+    --bs-pagination-disabled-bg: rgba(255, 255, 255, 0.03);
+    --bs-pagination-disabled-color: rgba(255, 255, 255, 0.35);
+    --bs-pagination-disabled-border-color: var(--line);
+
+    gap: 0.35rem;
+
+    .page-link {
+        border-radius: 10px !important;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Modal dan dropdown bertema kaca gelap
+// ---------------------------------------------------------------------------
+.modal-content {
+    background: rgba(8, 18, 40, 0.92);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius);
+    box-shadow: var(--glass-shadow);
+    color: var(--text);
+}
+
+.modal-header,
+.modal-footer {
+    border-color: var(--line);
+}
+
+.dropdown-menu {
+    background: rgba(8, 18, 40, 0.92);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--glass-border);
+    border-radius: 14px;
+    box-shadow: var(--glass-shadow);
+    padding: 0.4rem;
+}
+
+.dropdown-item {
+    color: var(--text);
+    border-radius: 10px;
+    padding: 0.5rem 0.75rem;
+
+    &:hover,
+    &:focus {
+        background-color: var(--accent-soft);
+        color: var(--accent);
+    }
+}
+
+.dropdown-divider {
+    border-color: var(--line);
+}
+
+// ---------------------------------------------------------------------------
+// Alert flash message
+// ---------------------------------------------------------------------------
+.alert {
+    background: var(--glass);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--glass-border);
+    border-radius: 14px;
+    color: var(--text);
+}
+
+.alert-success {
+    background-color: rgba(52, 211, 153, 0.12);
+    border-color: rgba(52, 211, 153, 0.4);
+    color: #a7f3d0;
+}
+
+.alert-danger {
+    background-color: rgba(255, 86, 120, 0.12);
+    border-color: rgba(255, 86, 120, 0.4);
+    color: #ffc2d0;
+}
+
+.alert-info {
+    background-color: rgba(45, 140, 255, 0.12);
+    border-color: rgba(45, 140, 255, 0.4);
+    color: #b9e2ff;
+}
+
+.alert-warning {
+    background-color: rgba(255, 209, 102, 0.12);
+    border-color: rgba(255, 209, 102, 0.4);
+    color: #ffe6a3;
+}
+
+.alert-link {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+// Tombol close alert dibuat terang agar terlihat di latar gelap.
+.alert .btn-close,
+.modal .btn-close {
+    filter: brightness(0) invert(1);
+    opacity: 0.75;
+}
+
+// ---------------------------------------------------------------------------
+// Navbar kaca
+// ---------------------------------------------------------------------------
+.app-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+    background: rgba(5, 8, 22, 0.55);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--glass-border);
+
+    .navbar-brand {
+        color: var(--text);
+        font-size: 1.35rem;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+    }
+
+    // Bagian "Hub" pada brand diberi warna cyan.
+    .brand-accent {
+        color: var(--accent);
+    }
+
+    .navbar-nav .nav-link {
+        color: var(--muted);
+        font-weight: 500;
+        padding: 0.5rem 0.85rem;
+        border-radius: 10px;
+        transition: color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .navbar-nav .nav-link:hover {
+        color: var(--text);
+        background-color: var(--accent-soft);
+    }
+
+    .navbar-nav .nav-link.active {
+        color: var(--accent) !important;
+        background-color: var(--accent-soft);
+    }
+
+    .navbar-toggler {
+        border-color: var(--glass-border);
+        padding: 0.45rem 0.6rem;
+    }
+
+    .navbar-toggler:focus {
+        box-shadow: 0 0 0 0.2rem rgba(45, 226, 255, 0.25);
+    }
+
+    .navbar-toggler-icon {
+        filter: brightness(0) invert(1);
+    }
+}
+
+.app-user {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text);
+}
+
+.app-user-name {
+    max-width: 190px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 500;
+}
+
+.app-role-badge {
+    background-color: var(--accent-soft);
+    border: 1px solid rgba(45, 226, 255, 0.35);
+    border-radius: 999px;
+    color: var(--accent);
+    font-weight: 600;
+    padding: 0.35em 0.7em;
+}
+
+.app-logout-btn {
+    border-radius: 10px;
+    white-space: nowrap;
+}
+
+// Menu collapse dibuat seperti panel kaca pada layar kecil.
+@media (max-width: 767.98px) {
+    .app-navbar .navbar-collapse {
+        margin-top: 0.75rem;
+        padding: 0.75rem;
+        background: rgba(5, 8, 22, 0.85);
+        border: 1px solid var(--glass-border);
+        border-radius: 16px;
+    }
+
+    .app-navbar .navbar-nav .nav-link {
+        padding: 0.6rem 0.75rem;
+    }
+
+    .app-user {
+        margin-top: 0.5rem;
+        padding: 0.25rem 0.75rem;
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Dashboard
+// ---------------------------------------------------------------------------
+.dashboard-title {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 700;
+    color: var(--text);
+}
+
+.dashboard-subtitle {
+    color: var(--muted);
+    max-width: 680px;
+}
+
+.stat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1.35rem 1.5rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(45, 226, 255, 0.45);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), 0 0 24px rgba(45, 226, 255, 0.14);
+}
+
+.stat-icon {
+    width: 46px;
+    height: 46px;
+    margin-bottom: 0.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    color: var(--accent);
+    background-color: var(--accent-soft);
+    border: 1px solid rgba(45, 226, 255, 0.3);
+}
+
+.stat-icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--accent);
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+// Kartu tautan menu untuk dashboard perusahaan dan mahasiswa.
+.menu-card {
+    display: block;
+    height: 100%;
+    padding: 1.5rem;
+    color: var(--text);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.menu-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(45, 226, 255, 0.45);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), 0 0 24px rgba(45, 226, 255, 0.14);
+    color: var(--text);
+}
+
+.menu-icon {
+    width: 52px;
+    height: 52px;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    color: var(--accent);
+    background-color: var(--accent-soft);
+    border: 1px solid rgba(45, 226, 255, 0.3);
+}
+
+.menu-icon svg {
+    width: 26px;
+    height: 26px;
+}
+
+.menu-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+    color: var(--text);
+}
+
+.menu-desc {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.menu-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--accent);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.app-empty {
+    color: var(--muted) !important;
+}
