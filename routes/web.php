@@ -1,5 +1,9 @@
 <?php
 
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\CompanyController;
+use App\Http\Controllers\HomeController;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -8,4 +12,17 @@ Route::get('/', function () {
 
 Auth::routes();
 
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+// Semua route privat berada di dalam middleware auth
+Route::middleware('auth')->group(function () {
+    Route::get('/home', [HomeController::class, 'index'])->name('home');
+
+    // CRUD Kategori khusus role admin
+    Route::middleware('role:admin')->group(function () {
+        Route::resource('categories', CategoryController::class);
+    });
+
+    // CRUD Perusahaan untuk admin dan perusahaan (mahasiswa ditolak 403)
+    Route::middleware('role:admin,perusahaan')->group(function () {
+        Route::resource('companies', CompanyController::class);
+    });
+});

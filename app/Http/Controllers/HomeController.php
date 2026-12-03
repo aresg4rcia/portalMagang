@@ -2,14 +2,17 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Models\Application;
+use App\Models\Company;
+use App\Models\Internship;
+use App\Models\User;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\View\View;
 
 class HomeController extends Controller
 {
     /**
-     * Create a new controller instance.
-     *
-     * @return void
+     * Memastikan hanya user yang sudah login dapat mengakses dashboard.
      */
     public function __construct()
     {
@@ -17,12 +20,30 @@ class HomeController extends Controller
     }
 
     /**
-     * Show the application dashboard.
-     *
-     * @return \Illuminate\Contracts\Support\Renderable
+     * Menampilkan dashboard sesuai role pengguna.
      */
-    public function index()
+    public function index(): View
     {
-        return view('home');
+        $user = Auth::user();
+
+        if ($user->role === 'admin') {
+            // Hitung ringkasan statistik untuk admin menggunakan Eloquent count()
+            $stats = [
+                'users' => User::count(),
+                'companies' => Company::count(),
+                'internships' => Internship::count(),
+                'applications' => Application::count(),
+            ];
+
+            // Ambil 5 lamaran terbaru beserta relasi pelamar dan lowongan
+            $latestApplications = Application::with(['user', 'internship.company'])
+                ->latest()
+                ->take(5)
+                ->get();
+
+            return view('home', compact('user', 'stats', 'latestApplications'));
+        }
+
+        return view('home', compact('user'));
     }
 }
