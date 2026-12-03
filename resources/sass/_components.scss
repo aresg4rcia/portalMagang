@@ -712,3 +712,333 @@
     align-items: center;
     gap: 0.35rem;
 }
+
+// ---------------------------------------------------------------------------
+// Polesan global: transisi halus dan kontras teks di latar gelap
+// ---------------------------------------------------------------------------
+.card,
+.glass-card {
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover,
+.glass-card:hover {
+    border-color: rgba(45, 226, 255, 0.28);
+}
+
+// Teks bahaya dibuat lebih terang agar tetap terbaca di latar gelap.
+.text-danger {
+    color: #ff9eb5 !important;
+}
+
+// ---------------------------------------------------------------------------
+// Halaman daftar lamaran
+// ---------------------------------------------------------------------------
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 2.5rem 1rem;
+    color: var(--muted);
+}
+
+.empty-state svg {
+    color: var(--accent);
+    opacity: 0.85;
+}
+
+.empty-state-title {
+    color: var(--text);
+    font-weight: 600;
+}
+
+// ---------------------------------------------------------------------------
+// Halaman detail lamaran
+// ---------------------------------------------------------------------------
+.detail-title {
+    font-size: clamp(1.15rem, 2.5vw, 1.5rem);
+    font-weight: 700;
+    color: var(--text);
+    overflow-wrap: anywhere;
+}
+
+// Pil metadata tidak boleh membuat halaman melebar di layar kecil.
+.meta-pill {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.detail-item {
+    min-width: 0;
+    padding: 0.9rem 1rem;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--line);
+}
+
+.detail-label {
+    display: block;
+    margin-bottom: 0.3rem;
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.detail-value {
+    display: block;
+    overflow-wrap: anywhere;
+    color: var(--text);
+    font-weight: 600;
+}
+
+.detail-sub {
+    display: block;
+    overflow-wrap: anywhere;
+    color: var(--muted);
+    font-size: 0.82rem;
+}
+
+.detail-section-title {
+    margin-bottom: 0.6rem;
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+// Kotak surat lamaran dengan latar kaca yang lebih terang.
+.letter-box {
+    padding: 1.1rem 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text);
+    line-height: 1.75;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+// Kartu status di kolom kanan.
+.status-orb {
+    width: 74px;
+    height: 74px;
+    margin: 0 auto 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: var(--accent);
+    background: radial-gradient(circle, rgba(45, 226, 255, 0.25) 0%, rgba(45, 226, 255, 0.05) 70%);
+    border: 1px solid rgba(45, 226, 255, 0.3);
+    box-shadow: 0 0 30px rgba(45, 226, 255, 0.18);
+}
+
+.status-orb svg {
+    width: 32px;
+    height: 32px;
+}
+
+.status-orb-dikirim {
+    color: #8ecbff;
+    background: radial-gradient(circle, rgba(45, 140, 255, 0.28) 0%, rgba(45, 140, 255, 0.05) 70%);
+    border-color: rgba(45, 140, 255, 0.4);
+    box-shadow: 0 0 30px rgba(45, 140, 255, 0.2);
+}
+
+.status-orb-diproses {
+    color: #ffd166;
+    background: radial-gradient(circle, rgba(255, 209, 102, 0.26) 0%, rgba(255, 209, 102, 0.05) 70%);
+    border-color: rgba(255, 209, 102, 0.4);
+    box-shadow: 0 0 30px rgba(255, 209, 102, 0.18);
+}
+
+.status-orb-diterima {
+    color: #6ee7b7;
+    background: radial-gradient(circle, rgba(52, 211, 153, 0.26) 0%, rgba(52, 211, 153, 0.05) 70%);
+    border-color: rgba(52, 211, 153, 0.4);
+    box-shadow: 0 0 30px rgba(52, 211, 153, 0.18);
+}
+
+.status-orb-ditolak {
+    color: #ff9eb5;
+    background: radial-gradient(circle, rgba(255, 86, 120, 0.26) 0%, rgba(255, 86, 120, 0.05) 70%);
+    border-color: rgba(255, 86, 120, 0.4);
+    box-shadow: 0 0 30px rgba(255, 86, 120, 0.18);
+}
+
+.status-badge-lg {
+    padding: 0.55em 1.15em;
+    font-size: 0.95rem;
+}
+
+// Panel status tetap terlihat saat kolom detail digulir (desktop).
+@media (min-width: 992px) {
+    .status-panel {
+        position: sticky;
+        top: 96px;
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Form lamar pada detail lowongan
+// ---------------------------------------------------------------------------
+.apply-card .card-body {
+    padding: 1.5rem;
+}
+
+.apply-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.apply-info-icon {
+    flex: 0 0 auto;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    color: #6ee7b7;
+    background: rgba(52, 211, 153, 0.16);
+    border: 1px solid rgba(52, 211, 153, 0.4);
+}
+
+.apply-info-icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+.required-mark {
+    color: #ff9eb5;
+}
+
+.btn-apply {
+    min-width: 200px;
+}
+
+// Input file mengikuti gaya form terang.
+input[type='file'].form-control {
+    color: #0b1d3a;
+}
+
+// ---------------------------------------------------------------------------
+// Halaman error 403 / 404
+// ---------------------------------------------------------------------------
+.error-page {
+    min-height: calc(100vh - 180px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 0;
+}
+
+.error-card {
+    width: 100%;
+    max-width: 560px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+}
+
+.error-icon {
+    width: 84px;
+    height: 84px;
+    margin: 0 auto 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: var(--accent);
+    background: radial-gradient(circle, rgba(45, 226, 255, 0.25) 0%, rgba(45, 226, 255, 0.05) 70%);
+    border: 1px solid rgba(45, 226, 255, 0.3);
+    box-shadow: 0 0 40px rgba(45, 226, 255, 0.2);
+}
+
+.error-icon svg {
+    width: 38px;
+    height: 38px;
+}
+
+.error-code {
+    color: var(--accent);
+    font-size: clamp(3.5rem, 12vw, 5.5rem);
+    font-weight: 700;
+    line-height: 1;
+}
+
+.error-title {
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.error-desc {
+    max-width: 420px;
+    margin: 0 auto 1.75rem;
+    color: var(--muted);
+}
+
+// ---------------------------------------------------------------------------
+// Penyesuaian layar kecil (±375px)
+// ---------------------------------------------------------------------------
+@media (max-width: 575.98px) {
+    .card-header {
+        padding: 0.85rem 1rem;
+    }
+
+    .table > :not(caption) > * > * {
+        padding: 0.7rem 0.65rem;
+    }
+
+    // Tabel tetap bisa digeser di dalam kartu tanpa membuat halaman meluber.
+    .table-applications {
+        min-width: 760px;
+    }
+
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .letter-box {
+        padding: 1rem;
+    }
+
+    .apply-card .card-body {
+        padding: 1.1rem;
+    }
+
+    .apply-info {
+        flex-direction: column;
+    }
+
+    .btn-apply {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .error-card {
+        padding: 2rem 1.25rem;
+    }
+
+    // Nama pengguna dan tombol keluar tidak memicu scroll horizontal.
+    .app-user {
+        flex-wrap: wrap;
+    }
+
+    .app-user-name {
+        max-width: 100%;
+    }
+}

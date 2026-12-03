@@ -24,7 +24,7 @@
         {{-- Kolom Kiri: Detail Lowongan & Form Lamar --}}
         <div class="col-lg-8">
             <div class="glass-card mb-4">
-                <div class="card-header d-flex justify-content-between align-items-center">
+                <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
                     <span>Deskripsi Lowongan</span>
                     <span class="status-badge {{ $internship->status === 'open' ? 'status-open' : 'status-closed' }}">
                         {{ $internship->status }}
@@ -74,16 +74,39 @@
 
             {{-- Form lamar magang khusus untuk role mahasiswa (tetap dipertahankan) --}}
             @if (Auth::user()->role === 'mahasiswa')
-                <div class="glass-card">
-                    <div class="card-header">Lamar Lowongan Ini</div>
+                <div class="glass-card apply-card">
+                    <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+                        <span>{{ $existingApplication ? 'Status Lamaran Anda' : 'Lamar Sekarang' }}</span>
+                        @if ($existingApplication)
+                            <span class="status-badge status-{{ $existingApplication->status }}">
+                                {{ $existingApplication->status }}
+                            </span>
+                        @endif
+                    </div>
                     <div class="card-body">
                         @if ($existingApplication)
-                            <div class="alert alert-info mb-0">
-                                Anda sudah melamar ke lowongan ini dengan status
-                                <strong class="text-capitalize">{{ $existingApplication->status }}</strong>.
-                                <a href="{{ route('applications.show', $existingApplication) }}" class="alert-link">
-                                    Lihat detail lamaran
-                                </a>.
+                            {{-- Kartu informasi bila mahasiswa sudah pernah melamar --}}
+                            <div class="apply-info">
+                                <div class="apply-info-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="mb-1 fw-semibold">Anda sudah melamar ke lowongan ini.</p>
+                                    <p class="text-muted mb-3">
+                                        Status lamaran saat ini:
+                                        <strong class="text-capitalize">{{ $existingApplication->status }}</strong>.
+                                    </p>
+                                    <a href="{{ route('applications.show', $existingApplication) }}" class="btn btn-primary btn-icon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                            <circle cx="12" cy="12" r="3"></circle>
+                                        </svg>
+                                        Lihat Detail Lamaran
+                                    </a>
+                                </div>
                             </div>
                         @elseif ($internship->status !== 'open' || $internship->deadline->lt(today()))
                             <div class="alert alert-warning mb-0">
@@ -96,23 +119,24 @@
                                 @csrf
 
                                 <div class="mb-3">
-                                    <label for="cv" class="form-label">Unggah CV (PDF, maks 2 MB) <span class="text-danger">*</span></label>
+                                    <label for="cv" class="form-label">Unggah CV <span class="required-mark">*</span></label>
                                     <input type="file"
                                            id="cv"
                                            name="cv"
                                            accept="application/pdf,.pdf"
                                            class="form-control @error('cv') is-invalid @enderror"
                                            required>
+                                    <div class="form-text">PDF, maks 2 MB.</div>
                                     @error('cv')
                                         <div class="invalid-feedback">{{ $message }}</div>
                                     @enderror
                                 </div>
 
-                                <div class="mb-3">
-                                    <label for="cover_letter" class="form-label">Surat Lamaran (Cover Letter) <span class="text-danger">*</span></label>
+                                <div class="mb-4">
+                                    <label for="cover_letter" class="form-label">Surat Lamaran (Cover Letter) <span class="required-mark">*</span></label>
                                     <textarea id="cover_letter"
                                               name="cover_letter"
-                                              rows="4"
+                                              rows="5"
                                               class="form-control @error('cover_letter') is-invalid @enderror"
                                               minlength="20"
                                               required>{{ old('cover_letter') }}</textarea>
@@ -122,7 +146,7 @@
                                     @enderror
                                 </div>
 
-                                <button type="submit" class="btn btn-primary">
+                                <button type="submit" class="btn btn-primary btn-apply">
                                     Kirim Lamaran
                                 </button>
                             </form>
